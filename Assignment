@@ -1,0 +1,130 @@
+import 'package:flutter/material.dart';
+class Simple_UI_Assignment extends StatelessWidget {
+  const Simple_UI_Assignment({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text(
+          "Course List",
+          style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),
+        ),
+        backgroundColor: Colors.white,
+        elevation: 0.5,
+        centerTitle: true,
+      ),
+      backgroundColor: Colors.grey[100], // Background color halka grey
+      body: Padding(
+        padding: const EdgeInsets.all(12.0),
+        child: GridView.builder(
+          // 2 cards in a row logic
+          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: 2, // Row-te 2-ti card thakbe
+            crossAxisSpacing: 12, // Card-er majhe gap (side-by-side)
+            mainAxisSpacing: 12, // Card-er upore niche gap
+            childAspectRatio: 0.72, // Card-er height control korar jonno
+          ),
+          itemCount: 4, // Kotogulo card dekhabe
+          itemBuilder: (context, index) {
+            return _buildCourseCard();
+          },
+        ),
+      ),
+    );
+  }
+
+  // Card Design function
+  Widget _buildCourseCard() {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: Colors.grey.shade300),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // 1. Image Section
+          ClipRRect(
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(10)),
+            child: Image.network(
+              'https://img.freepik.com/free-vector/web-development-programmer-engineering-coding-website-augmented-reality-interface-screens-developer-project-engineer-programming-software-application-design-cartoon-illustration_107791-3863.jpg',
+              height: 100,
+              width: double.infinity,
+              fit: BoxFit.cover,
+            ),
+          ),
+
+          Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // 2. Info Tags (Batch/Seats)
+                Row(
+                  children: [
+
+                    _smallBadge("ব্যাচ ১১"),
+                    const SizedBox(width: 5),
+                    _smallBadge("৬ সিট বাকি"),
+                    const SizedBox(width: 5),
+                
+                    _smallBadge(
+                        "৬ দিন বাকি"),
+                  ],
+                ),
+                const SizedBox(height: 8),
+
+                // 3. Course Title
+                const Text(
+                  "Full Stack Web Development (MERN)",
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.bold,
+                  ),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+
+                const SizedBox(height: 12),
+
+                // 4. Details Button
+                Container(
+                  width: double.infinity,
+                  height: 35,
+                  decoration: BoxDecoration(
+                    color: Colors.grey[200],
+                    borderRadius: BorderRadius.circular(6),
+                  ),
+                  child: const Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text("বিস্তারিত দেখি ", style: TextStyle(fontSize: 12)),
+                      Icon(Icons.arrow_forward, size: 14),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // Choto badge-er jonno ekta helper function
+  Widget _smallBadge(String label) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+      decoration: BoxDecoration(
+        color: Colors.blueGrey[50],
+        borderRadius: BorderRadius.circular(4),
+      ),
+      child: Text(
+        label,
+        style: const TextStyle(fontSize: 10, color: Colors.blueGrey),
+      ),
+    );
+  }
+}
